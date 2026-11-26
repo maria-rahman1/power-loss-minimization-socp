@@ -257,7 +257,7 @@ if __name__ == "__main__":
         t0 = time.time(); xb, cb, h = PS.PSO(PS.constrained_loss, bnds, 30, 100, seed=seed)
         smax = max(np.hypot(xb[n], xb[3+n]) for n in range(3))
         pso6.append(dict(loss=cb, time=time.time()-t0, hist=h, smax=smax))
-    print("PSO6:", [(round(p['loss'], 3), round(p['smax'], 5)) for p in pso6],
+    print("PSO6:", [(round(float(p['loss']), 3), round(float(p['smax']), 5)) for p in pso6],
           "mean time %.2f" % np.mean([p['time'] for p in pso6]))
     # 32-variable reactive support case
     M.DG_BUSES, M.DG_S_MAX = list(range(2, 34)), 0.3
@@ -270,7 +270,7 @@ if __name__ == "__main__":
             t0 = time.time(); _, cb, _ = PS.PSO(costq, [(-0.3, 0.3)]*32, npart, nit, seed=seed)
             pso32.append(dict(cfg=f"{npart}x{nit}", loss=cb, time=time.time()-t0))
     print(f"32-var SOCP {big['loss_kw']:.3f} kW ({tbig:.2f}s); PSO:",
-          [(p['cfg'], round(p['loss'], 2), round(p['time'], 1)) for p in pso32])
+          [(p['cfg'], round(float(p['loss']), 2), round(p['time'], 1)) for p in pso32])
 
     # ---- E7 sustainability ---------------------------------------------------------
     LF, EF, PRICE = 0.35, 0.335, 0.10
@@ -279,7 +279,7 @@ if __name__ == "__main__":
         dkw = sc["base"]["loss"] - sc[m]["loss"]
         mwh = dkw * 8760 * LF / 1000
         sus[m] = dict(dkw=dkw, pct=100*dkw/sc["base"]["loss"], mwh=mwh, tco2=mwh*EF, usd=mwh*1000*PRICE)
-        print(m, {k: round(v, 1) for k, v in sus[m].items()})
+        print(m, {k: round(float(v), 1) for k, v in sus[m].items()})
     base_mwh = sc["base"]["loss"] * 8760 * LF / 1000
     print(f"base annual loss energy {base_mwh:.1f} MWh")
 
