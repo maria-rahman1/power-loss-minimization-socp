@@ -1,0 +1,18 @@
+base  SOCP  202.677 kW  NR  202.677 kW  NR it 4  Vmin 0.9131 (bus 18)  gap 7.0e-08  max|dV| 5.3e-11  t 0.281s  P0 3917.7 kW
+var   SOCP  143.324 kW  NR  143.324 kW  NR it 4  Vmin 0.9500 (bus 33)  gap 7.8e-07  max|dV| 4.8e-10  t 0.177s  P0 3858.3 kW
+dg    SOCP   19.167 kW  NR   19.167 kW  NR it 3  Vmin 0.9786 (bus 33)  gap 2.6e-07  max|dV| 1.5e-10  t 0.166s  P0 1399.2 kW
+NR mismatch history S0: ['6.0e-01', '7.6e-02', '9.2e-04', '7.5e-08', '2.8e-13']
+  bus 14: S1 Q=778.0 kvar | S2 P=800.0 kW Q=441.7 kvar
+  bus 24: S1 Q=861.4 kvar | S2 P=800.0 kW Q=598.1 kvar
+  bus 30: S1 Q=1000.0 kvar | S2 P=735.0 kW Q=678.1 kvar
+base: lambda bus18 = -0.1472, finite diff = +0.1473 kW/kW; max lambda 0.1472 at bus 18
+dg: lambda bus18 = -0.0131, finite diff = +0.0132 kW/kW; max lambda 0.0279 at bus 33
+NLP SLSQP: 1/20 converged feasible; loss min 19.167 max 19.167; within 0.01 kW of SOCP: 1; mean time 0.07s
+  flat start: ok=True loss 19.167 time 0.08s it 30
+QP: predicted 18.602 kW, true (NR) 19.170 kW, Vmin 0.9785, time 0.073s, P=[800.  800.  734.5], Q=[434.1 593.8 678.6]
+PSO6: [(19.165, 1.00014), (19.166, 1.00013), (19.165, 1.00016), (19.165, 1.00014), (19.165, 1.00014)] mean time 1.04
+32-var SOCP 131.333 kW (0.24s); PSO: [('30x100', 133.99, 1.4), ('30x100', 132.17, 1.4), ('30x100', 132.95, 1.5), ('60x300', 131.77, 8.3), ('60x300', 131.93, 9.1), ('60x300', 131.94, 8.9)]
+var {'dkw': 59.4, 'pct': 29.3, 'mwh': 182.0, 'tco2': 61.0, 'usd': 18197.8}
+dg {'dkw': 183.5, 'pct': 90.5, 'mwh': 562.6, 'tco2': 188.5, 'usd': 56264.2}
+base annual loss energy 621.4 MWh
+figures saved

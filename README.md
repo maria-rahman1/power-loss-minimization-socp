@@ -27,6 +27,18 @@ Run these from the repository folder, in this order:
 
 Run step 2 before steps 3–5, because it creates the `fig` folder.
 
+## Outputs included in this repository
+
+The `outputs/` folder holds the files produced by running the scripts above, so the results can be checked without running anything:
+
+- `results.json` – all numbers in Tables IV, V, VII and VIII of the report (losses, voltages, set-points, NR, SLSQP, QP, KKT, PSO, sustainability)
+- `balance.json` – power balance and branch losses (Table VI)
+- `sens.json` – sensitivity study
+- `fig/` – the figures used in the report
+- `console_output.txt` – what `python report_experiments.py` prints
+
+Running the scripts again regenerates the same files.
+
 ## Main results
 
 | Scenario | Loss (kW) | Min. voltage (p.u.) |
